@@ -1,0 +1,68 @@
+.top {
+    width: 1150px;
+    height: 530px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(156, 122, 71);
+}
+
+.inner {
+    width: 550px;
+    height: 270px;
+    background-color: rgb(253, 213, 149);
+    border-radius: 15px;
+}
+
+h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: rgb(81, 4, 4);
+    font-size: 35px;
+    display: flex;
+    justify-content: center;
+}
+
+.inside {
+    width: 550px;
+    height: 200px;
+    padding: 10px;
+    padding-left: 20px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.input {
+    width: 250px;
+    height: 39px;
+    border-radius: 10px;
+    color: rgb(81, 4, 4);
+    font-size: 15px;
+    border: 1px rgb(216, 175, 121);
+    background-color: burlywood;
+}
+
+.button {
+    width: 70px;
+    height: 40px;
+    margin-left: 10px;
+    background-color: burlywood;
+    color: rgb(81, 4, 4);
+}
+
+.all {
+    width: 70px;
+    height: 40px;
+    margin-left: 10px;
+    background-color: burlywood;
+    color: rgb(81, 4, 4);
+}
+
+.type {
+    width: 200px;
+    height: 30px;
+    border-radius: 10px;
+    color: rgb(81, 4, 4);
+    font-size: 15px;
+    border: 1px burlywood;
+    background-color: burlywood;
+}
