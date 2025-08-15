@@ -16,7 +16,7 @@ function Main() {
         }
     }, []);
 
-    // Save tasks to localStorage whenever tasks change
+    // Save tasks to localStorage 
     useEffect(() => {
         localStorage.setItem("tasks", JSON.stringify(tasks));
     }, [tasks]);
@@ -28,7 +28,6 @@ function Main() {
                 text: task.trim(),
                 done: false,
             };
-            // Add task as object with done initially false
             setTasks([...tasks, newTask]);
             setTask("");
         }
