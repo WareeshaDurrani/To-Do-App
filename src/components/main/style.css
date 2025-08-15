@@ -57,12 +57,32 @@ h1 {
     color: rgb(81, 4, 4);
 }
 
-.type {
-    width: 200px;
-    height: 30px;
+.form {
+    display: flex;
+    flex-direction: column;
+    column-gap: 10px;
+}
+
+.text {
+    width: 220px;
+    height: 35px;
     border-radius: 10px;
     color: rgb(81, 4, 4);
     font-size: 15px;
     border: 1px burlywood;
     background-color: burlywood;
+}
+
+.tick-icon {
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    margin-left: -50px;
+    
+}
+
+.delete-icon{
+    margin-left: 5px;
+    width: 20px;
+    height: 20px;
 }

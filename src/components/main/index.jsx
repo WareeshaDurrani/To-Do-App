@@ -1,17 +1,34 @@
 import "./style.css"
 import React, { useState } from "react";
+import tickIcon from "../../assets/tick.svg"
+import emptyIcon from "../../assets/empty.svg"
+import deleteIcon from "../../assets/trash.svg"
 
 function Main() {
-    const [task, setTask] = useState("");      // to store current input value
-    const [tasks, setTasks] = useState([]);    // to store the list of tasks
+    const [task, setTask] = useState("");            // Store input value
+    const [tasks, setTasks] = useState([]);         // Store the list of tasks
     const [showAll, setShowAll] = useState(false);
 
     function Addtask() {
         if (task.trim() !== "") {
-            setTasks([...tasks, task.trim()]);
-            setTask("");  // clear input
+            // Add task as object with done initially false
+            setTasks([...tasks, { text: task.trim(), done: false }]);
+            setTask("");
         }
     }
+
+    function toggleDone(index) {
+        const newTasks = [...tasks];
+        newTasks[index].done = !newTasks[index].done;
+        setTasks(newTasks);
+    }
+
+    function deleteTask(index) {
+        const newTasks = [...tasks];
+        newTasks.splice(index, 1);
+        setTasks(newTasks);
+    }
+
     const filteredTasks = showAll ? tasks : [];
 
     return (
@@ -28,9 +45,22 @@ function Main() {
                     <br />
 
                     {showAll &&
-                        filteredTasks.map((t, index) => (
-                            <input type="text" className="type" value={t} />
-                        ))}
+                        filteredTasks.map(({ text, done }, index) => (
+                            <div key={index} className="task-row">
+                                <input
+                                    type="text" className={`text ${done ? "done" : ""}`} value={text} />
+                                <img
+                                    src={done ? tickIcon : emptyIcon}
+                                    alt={done ? "Done" : "Not done"}
+                                    className="tick-icon" onClick={() => toggleDone(index)} />
+                                    
+                                < img
+                                    src={deleteIcon}
+                                    alt="Delete task"
+                                    className="delete-icon" onClick={() => deleteTask(index)} />
+                            </div>
+                        ))
+                    }
                 </div>
             </div>
         </div>
@@ -38,3 +68,4 @@ function Main() {
 }
 
 export default Main
+
